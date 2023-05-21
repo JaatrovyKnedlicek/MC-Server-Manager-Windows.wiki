@@ -1,8 +1,8 @@
 
 
-## How to use MC Server Builder
+## Build new server
 
-**Build new server**
+
 Run  `Minecraft Server Manager.exe` as administrator. Now choose 
 `Setup new server ` with pressing 1 and enter. Now write how much RAM you want to use for your server. New window will poput just wait. Now this error will popup but this mean everything alright:
 
