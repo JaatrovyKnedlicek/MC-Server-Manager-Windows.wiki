@@ -1,4 +1,3 @@
-# Exit codes
 |Code|Meaning  |
 |--|--|
 |0  |Program doesnt have job to do  |
