@@ -39,3 +39,7 @@ How big spawn protection do you want? (0 for disabled):
 
 
 Now you answered questions and you can do first server startup with pressing enter. **It is dont recomended play in this first** startup **because its in administrator permissions**. 
+
+## How to use server
+**How to start server:**
+You start program. (**Doesnt** start it as administrator. Run as administrator is only needed when creating new server). Then select `start existing server`. Now new window will pop up. This is server console where you can execute commands. You can stop server using `stop` command. When server finish his job after server command executes. You can manage after server command in managment.
