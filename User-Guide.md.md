@@ -1,94 +1,233 @@
 
-# Features
+# User Guide
 
-Comprehensive overview of MC Server Manager 3 features.
+Detailed guide for using MC Server Manager 3.
 
-## Core Features
+## Table of Contents
 
-### Multi-Server Management
+1. [Overview](#overview)
+2. [Main Window](#main-window)
+3. [Creating Servers](#creating-servers)
+4. [Managing Servers](#managing-servers)
+5. [Server Configuration](#server-configuration)
+6. [Common Tasks](#common-tasks)
+7. [Tips & Tricks](#tips--tricks)
 
-- **Create Multiple Servers** - Manage as many Minecraft servers as your hardware allows
-- **Independent Configuration** - Each server has isolated settings and world data
-- **Quick Server Selection** - Easy server list with single-click selection
-- **Server Status Display** - Real-time status indicator (Running/Stopped)
+## Overview
 
-### Automated Server Deployment
+MC Server Manager 3 is a desktop application for Windows that simplifies Minecraft server management. It automates common tasks like JAR downloading, configuration, and server lifecycle management.
 
-- **New Server Wizard** - Step-by-step wizard for creating servers
-- **Automatic JAR Downloads** - Paper server JARs downloaded automatically
-- **Version Selection** - Choose from multiple Minecraft versions
-- **Default Configuration** - Auto-generates `server.properties` and config files
+### Key Concepts
 
-### Server Lifecycle Management
+- **Server** - An independent Minecraft server instance with its own world and configuration
+- **Server Folder** - Directory containing all server files (`servers/{ServerName}/`)
+- **Config** - Settings stored in `config.json` and `server.properties`
+- **Running State** - Whether the server process is currently active
 
-- **Start Server** - Launch servers with configurable RAM allocation
-- **Stop Server** - Graceful shutdown with proper cleanup
-- **Status Monitoring** - Real-time server state tracking
-- **Delete Server** - Remove servers and their data
+## Main Window
 
-### Memory & Performance
+### Layout
 
-- **Configurable RAM** - Allocate specific amounts of RAM per server
-- **Default: 2048 MB** - Pre-configured for typical servers
-- **Custom Allocation** - Adjust per-server during setup or via properties
+The main window consists of several sections:
 
-### Player Tracking
+```
+![Screenshot](https://github.com/JaatrovyKnedlicek/MC-Server-Manager-Windows/raw/main/Sn%C3%ADmka%20obrazovky%202026-08-13%20025506.png?raw=true)
+```
 
-WIP
+### Controls & Buttons
 
-### Configuration Management
+| Button | Action | Condition |
+|--------|--------|-----------|
+| **New Server** | Opens New Server Wizard | Always available |
+| **Start** | Launches selected server | Server stopped |
+| **Delete** | Removes selected server | Server stopped |
+| **Edit Properties** | Opens editor for settings | Server selected |
 
-- **Properties Editor** - Modify `server.properties` settings
-- **Config Persistence** - Settings saved in JSON format (`config.json`)
-- **EULA Acceptance** - Accept Minecraft EULA during setup
-- **Auto-Detection** - Port detection from existing server configurations
+### Status Indicators
 
-### Version Support
+- **Status Display**
+  - "Running" - Server is active and accepting connections
+  - "Stopped" - Server is not running
 
-- **Paper Server** - Official Paper downloads via API
-- **Multiple Versions** - Support for various Minecraft versions
-- **Semantic Versioning** - Versions sorted newest-first
-- **Latest Version Highlight** - Latest stable version prominently displayed
 
-## UI Components
+## Creating Servers
 
-### Main Window
+### Using the New Server Wizard
 
-- **Server List Panel** (Left)
-  WIP
+#### Launch the Wizard
 
-- **Server Details Panel** (Right)
-  - Server name and configuration
-  - Status indicator
-  - Action buttons
+Click the **"New Server"** button in the main window.
 
-### New Server Wizard
+#### Step 1: Enter Server Details
 
-- **Multi-step Dialog**
-  - Step 1: Basic server details
-  - Step 2: Version selection and RAM
-  - Step 3: Download and confirmation
+```
+Server Name: [_____________________]
+```
 
-- **Validation**
-  - Server name validation
-  - EULA acceptance requirement
-  - RAM range checking
+- Enter a descriptive name for your server
+- Examples: "Survival Realm", "Creative World", "Minigames"
+- This name will appear in the server list
 
-### Property Editors
+#### Step 2: Select Version & RAM
 
-- **Server Properties Editor**
-  - Edit `server.properties` in external editor
-  - Quick access to configuration files
+```
+Version: [v 1.20.4         ]  (sorted newest first)
+RAM: [2048 MB]    ⬅ ⬜ ➡  (adjust with sliders)
+☐ I accept the Minecraft EULA
+```
 
-- **Config Editor**
-  - Modify manager-specific settings
-  - JSON-based configuration
+- **Version Dropdown**
+  - Lists available Minecraft versions from Paper
+  - Latest version appears first
+  - Sorted by semantic versioning
 
-## Data Storage
+- **RAM Slider**
+  - Default: 2048 MB (2 GB)
+  - Typical range: 1024 MB (1 GB) to 8192 MB (8 GB)
+  - Adjust based on expected player count and mods
+  - RAM Recommendations:
+    - 1-5 players: 2-3 GB
+    - 6-15 players: 3-4 GB
+    - 16+ players: 4-8 GB
 
-### Server Configuration (`config.json`)
+- **EULA Checkbox**
+  - Required to proceed
+  - Indicates acceptance of Minecraft EULA
+  - Cannot continue without checking
 
-Each server directory contains a `config.json` file:
+#### Step 3: Download & Setup
+
+```
+Downloading Paper JAR...
+[████████████] 50%
+
+Creating server files...
+✓ Downloaded: paper-1.20.4-318.jar
+✓ Created: server.properties
+✓ Created: config.json
+
+[Previous] [Finish]
+```
+
+- The wizard automatically:
+  1. Downloads the Paper server JAR
+  2. Creates server folder structure
+  3. Generates configuration files
+  4. Prepares first-time setup
+
+- Progress is displayed
+- Click **"Finish"** to complete
+
+### After Creation
+
+The server appears in the main window list immediately and is ready to:
+- Start with the **Start** button
+- Configure via **Edit Properties**
+- Delete if no longer needed
+
+## Managing Servers
+
+### Selecting a Server
+
+Click on any server name in the left panel to select it. The selected server's details appear on the right.
+
+### Starting a Server
+
+1. Select the server from the list
+2. Click the **"Start"** button
+3. Server status changes to "Running"
+4. Server is now accepting player connections
+
+**Note:** There's a brief delay (1-2 seconds) while the Java process starts.
+
+### Stopping a Server
+
+WIP on stop button for now enter `stop` command into the console window.
+
+**Warning:** Stopping doesn't save player progress - ensure players disconnect naturally or use server commands.
+
+### Deleting a Server
+
+1. Select the server (must be stopped)
+2. Click the **"Delete"** button
+3. Confirm deletion in the dialog
+4. The entire server folder and all data are permanently removed
+
+**Caution:** This action cannot be undone! Ensure you have backups if needed.
+
+### Viewing Player List
+
+When a server is running:
+- Connected players appear in the "Players" section
+- Player count updates in real-time
+- List clears when server stops
+
+## Server Configuration
+
+### Accessing Configuration Files
+
+#### Via the Application
+
+1. Select the server
+2. Click **"Edit Properties"** button
+3. Default editor opens the file
+4. Make changes and save
+5. Server must be restarted for changes to take effect
+
+#### Manually (File Explorer)
+
+1. Open file explorer
+2. Navigate to: `{Program Directory}/servers/{ServerName}/`
+3. Edit files directly:
+   - `server.properties` - Minecraft settings
+   - `config.json` - Manager settings
+
+### `server.properties`
+
+Key Minecraft server settings:
+
+```properties
+# Port the server listens on
+server-port=25565
+
+# Difficulty (peaceful, easy, normal, hard)
+difficulty=normal
+
+# Max players
+max-players=20
+
+# Gamemode (survival, creative, adventure, spectator)
+gamemode=survival
+
+# Enable PvP
+pvp=true
+
+# World name
+level-name=world
+
+# Spawn protection radius
+spawn-protection=16
+
+# MOTD (Message of the Day)
+motd=Welcome to my server!
+```
+
+**Common Adjustments:**
+
+| Setting | Purpose | Example |
+|---------|---------|---------|
+| `server-port` | Connection port | 25565, 25566, etc. |
+| `max-players` | Player limit | 10, 20, 50, etc. |
+| `difficulty` | Game difficulty | hard, normal, easy |
+| `gamemode` | Default game mode | survival, creative |
+| `pvp` | Player combat enabled | true, false |
+| `motd` | Server message | Any text message |
+
+**For full options, see [Configuration](./Configuration.md)**
+
+### `config.json`
+
+Manager-specific settings:
 
 ```json
 {
@@ -101,48 +240,121 @@ Each server directory contains a `config.json` file:
 }
 ```
 
-### Server Persistence
+- **Name** - Display name in manager
+- **Version** - Minecraft version
+- **Port** - Server port from properties
+- **RamMB** - RAM allocated to server
+- **EulaAccepted** - EULA acceptance status
 
-- **Automatic Saving** - Configuration changes saved immediately
-- **Disk-Based Storage** - All data stored in `servers/` folder
-- **JSON Format** - Human-readable configuration files
-- **Version Recovery** - Load and migrate from older server configs
+## Common Tasks
 
-## Advanced Features
+### Create Multiple Servers
 
+1. Click **"New Server"** multiple times
+2. Each server gets unique name and configuration
+3. All servers appear in the list simultaneously
+4. Start/stop independently
 
+### Run Multiple Servers Simultaneously
 
-### Server Deployment
+1. Create multiple servers on different ports
+2. Start each server individually
+3. Each runs in separate Java process
+4. Manager maintains connections to all
 
-- **Detached Process** - Servers run independently from the manager
-- **Process Tracking** - Manager tracks running server processes
+**Note:** Requires sufficient RAM for all running servers.
 
-### Error Handling
+### Change Server Port
 
-- **Configuration Recovery** - Handles missing/corrupted configs gracefully
-- **Port Detection** - Auto-detect ports from existing configs
-- **Folder Fallback** - Use folder name when config missing
+1. Stop the server
+2. Click **"Edit Properties"**
+3. Change `server-port` value
+4. Save the file
+5. Start the server on new port
 
-## Limitations & Considerations
+### Increase Server RAM
 
-- **Windows Only** - Currently designed for Windows 10+
-- **Detached Windows** - Servers run without visible console
-- **Single Instance** - Manager runs as single instance application
-- **Java Dependency** - Requires Java 17+ installed separately
-- **No Remote Management** - Manages local servers only
+1. Stop the server
+2. Click **"Edit Properties"**
+3. Open `config.json`
+4. Change `RamMB` value
+5. Save and restart
 
-## Planned Features
+### Backup Server Data
 
-(These may be in consideration for future releases)
+1. Navigate to `{Program Directory}/servers/{ServerName}/`
+2. Copy the entire folder
+3. Store copy in safe location
+4. Restore by copying back if needed
 
-- Console output capture and display
-- Web-based remote management
-- Automated backups
-- Plugin management
-- Performance monitoring/statistics
-- Scheduled server start/stop
-- Discord notifications
+### Migrate Server from Another Location
+
+1. Copy server folder to `{Program Directory}/servers/`
+2. Ensure folder contains `config.json`
+3. Relaunch the manager
+4. Server appears in the list automatically
+
+## Tips & Tricks
+
+### Optimal RAM Settings
+
+- **Single Server** - 2-4 GB is usually sufficient
+- **Multiple Servers** - Distribute total available RAM
+- **Performance** - More RAM = fewer server pauses for garbage collection
+- **Example** - With 16 GB total:
+  - 4 servers × 3 GB each = good distribution
+  - 2 servers × 6 GB each = good for large player bases
+
+### Multiple Instances
+
+You can run multiple managers against different `servers` folders:
+
+1. Copy the entire MC Server Manager folder
+2. Rename to distinguish (e.g., "MC Server Manager 3 - Creative")
+3. Run the second instance
+4. Each has its own `servers/` folder
+5. Good for organizing networks
+
+### Port Management
+
+If running multiple servers:
+- Server 1: Port 25565 (default)
+- Server 2: Port 25566
+- Server 3: Port 25567
+- etc.
+
+Ensure no port conflicts with other applications.
+
+### Monitoring Server Performance
+
+While servers run:
+1. Open Windows Task Manager
+2. Look for `java.exe` processes
+3. Check CPU and Memory usage
+4. Verify expected RAM allocation
+5. Monitor for memory leaks over time
+
+### Working with Existing Servers
+
+If you have an existing server folder:
+
+1. Copy it to `{Program Directory}/servers/`
+2. Manager auto-detects on next launch
+3. Creates `config.json` if missing
+4. Attempts to detect settings from `server.properties`
+
+### Server Logs
+
+Server logs are stored in each server's `logs/` folder:
+
+- Located at: `servers/{ServerName}/logs/`
+- Latest log: `latest.log`
+- Useful for debugging issues
+- Rotated daily by Minecraft server
 
 ---
 
-For detailed usage instructions, see the [User Guide](./User-Guide.md).
+**Next Steps:**
+- See [Troubleshooting](./Troubleshooting.md) for common issues
+- Check [Configuration](./Configuration.md) for detailed settings
+- Review [Features](./Features.md) for advanced capabilities
